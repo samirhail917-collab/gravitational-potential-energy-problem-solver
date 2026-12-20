@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravitational Potential Energy Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0}input{width:100%;padding:.6rem;font-size:1rem}button{padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}#out{background:#eef6ff;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Gravitational Potential Energy Problem Solver</h1>
+<p>Gravitational potential energy is <strong>E = m × g × h</strong>, where g is about 10 N/kg on Earth.</p>
+<label>Mass, m (kg)<input id="m" type="number" step="any" value="2"></label>
+<label>Gravitational field strength, g (N/kg)<input id="g" type="number" step="any" value="10"></label>
+<label>Height change, h (m)<input id="h" type="number" step="any" value="5"></label>
+<button onclick="solve()">Solve</button>
+<h2>Worked steps</h2>
+<p id="out">Enter values and choose Solve.</p>
+<h2>Practice questions</h2>
+<ol><li>A 3 kg book is lifted 2 m (g = 10 N/kg). Find the energy gained.</li><li>A 0.5 kg ball falls 4 m (g = 10 N/kg). Find the energy lost.</li><li>Energy of 300 J is gained by a 6 kg mass (g = 10 N/kg). Find the height.</li></ol>
+<details><summary>Answers</summary><p>60 J; 20 J; 5 m.</p></details>
+<script>
+function solve(){
+ const m=parseFloat(document.getElementById('m').value),g=parseFloat(document.getElementById('g').value),h=parseFloat(document.getElementById('h').value),out=document.getElementById('out');
+ if(!isFinite(m)||!isFinite(g)||!isFinite(h)||m<=0||g<=0){out.textContent='Please enter a positive mass and field strength, and a height.';return;}
+ const e=m*g*h;
+ out.textContent='E = m × g × h\nE = '+m+' × '+g+' × '+h+'\nE = '+e+' J.';
+}
+solve();
+</script>
+</body>
+</html>
